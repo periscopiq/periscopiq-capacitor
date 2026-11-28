@@ -21,7 +21,8 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json"
+    "build": "tsc -p tsconfig.build.json",
+    "test": "npm run build && node --test test/index.test.mjs"
   },
   "publishConfig": {
     "access": "public",
@@ -32,5 +33,13 @@
   },
   "devDependencies": {
     "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/periscopiq/periscopiq-capacitor.git"
+  },
+  "homepage": "https://github.com/periscopiq/periscopiq-capacitor#readme",
+  "bugs": {
+    "url": "https://github.com/periscopiq/periscopiq-capacitor/issues"
   }
 }
