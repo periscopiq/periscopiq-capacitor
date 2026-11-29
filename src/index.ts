@@ -17,7 +17,14 @@ export type CapacitorAppState = {
   ): Promise<{ remove(): Promise<void> }>;
 };
 
-export function createCapacitorAnalytics(client: WebAnalytics) {
+export type CapacitorAnalyticsOptions = {
+  onBackgroundFlushError?: (error: unknown) => void;
+};
+
+export function createCapacitorAnalytics(
+  client: WebAnalytics,
+  options: CapacitorAnalyticsOptions = {},
+) {
   return {
     view: client.view.bind(client),
     feature: client.feature.bind(client),
@@ -28,7 +35,24 @@ export function createCapacitorAnalytics(client: WebAnalytics) {
     optIn: client.optIn.bind(client),
     async observeAppState(app: CapacitorAppState): Promise<() => Promise<void>> {
       const subscription = await app.addListener("appStateChange", ({ isActive }) => {
-        if (!isActive) void client.flush();
+        if (!isActive) {
+          const reportError = (error: unknown) => {
+            if (!options.onBackgroundFlushError) {
+              console.error("PeriscopIQ Capacitor: background flush failed.");
+              return;
+            }
+            try {
+              options.onBackgroundFlushError(error);
+            } catch {
+              console.error("PeriscopIQ Capacitor: background flush error handler failed.");
+            }
+          };
+          try {
+            void client.flush().catch(reportError);
+          } catch (error) {
+            reportError(error);
+          }
+        }
       });
       return () => subscription.remove();
     },

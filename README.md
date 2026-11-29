@@ -17,7 +17,8 @@ npm ci && npm run build
 npm pack   # then install the resulting tarball in your app
 ```
 
-Once published: `npm install @periscopiq/web @periscopiq/capacitor`.
+Once published: `npm install @capacitor/app @periscopiq/web @periscopiq/capacitor`.
+`@capacitor/app` is used by the host application for lifecycle callbacks; it is not an SDK runtime dependency.
 
 ## Usage
 
@@ -35,7 +36,9 @@ await stopObserving();
 
 `observeAppState` flushes the Web SDK's in-memory buffer when the app goes to the background. The
 adapter does not read native identifiers, request permissions or persist events; the app owns
-any persistent opt-out preference.
+any persistent opt-out preference. Background flush errors are passed to the optional
+`onBackgroundFlushError` callback (the second argument to `createCapacitorAnalytics`); without a
+callback, the adapter emits a generic diagnostic without logging error details.
 
 ## Store privacy labels (draft, pending legal review)
 
@@ -43,9 +46,9 @@ This adapter only wraps an initialized `@periscopiq/web` client and inherits its
 it creates no context and no storage of its own. Its contribution to your store labels:
 
 - **Apple App Privacy:** Product Interaction (plus Diagnostics only when enabled), Not Linked to
-  the user, not used for tracking, no ATT prompt required.
+  You, not used for tracking.
 - **Google Play Data safety** (when the host ships an Android/iOS wrapper): App activity → App
-  interactions (plus Diagnostics when enabled), collected, not shared.
+  interactions (plus Diagnostics when enabled), not shared, and no identifiers collected.
 
 Details: https://docs.periscopiq.com/privacy/privacy-labels/ and
 https://docs.periscopiq.com/privacy/google-play-data-safety/
