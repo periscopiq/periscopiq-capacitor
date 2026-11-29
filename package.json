@@ -22,7 +22,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "test": "npm run build && node --test test/index.test.mjs"
+    "test": "npm run build && node --test test/*.test.mjs"
   },
   "publishConfig": {
     "access": "public",

@@ -37,6 +37,19 @@ await stopObserving();
 adapter does not read native identifiers, request permissions or persist events; the app owns
 any persistent opt-out preference.
 
+## Store privacy labels (draft, pending legal review)
+
+This adapter only wraps an initialized `@periscopiq/web` client and inherits its Zero-ID behavior;
+it creates no context and no storage of its own. Its contribution to your store labels:
+
+- **Apple App Privacy:** Product Interaction (plus Diagnostics only when enabled), Not Linked to
+  the user, not used for tracking, no ATT prompt required.
+- **Google Play Data safety** (when the host ships an Android/iOS wrapper): App activity → App
+  interactions (plus Diagnostics when enabled), collected, not shared.
+
+Details: https://docs.periscopiq.com/privacy/privacy-labels/ and
+https://docs.periscopiq.com/privacy/google-play-data-safety/
+
 ## Development
 
 ```sh
