@@ -1,0 +1,45 @@
+{
+  "name": "@periscopiq/capacitor",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "description": "Capacitor lifecycle adapter for the PeriscopIQ Web SDK.",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "AGENTS.md",
+    "llms.txt"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "peerDependencies": {
+    "@periscopiq/web": ">=0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/periscopiq/periscopiq-capacitor.git"
+  },
+  "homepage": "https://github.com/periscopiq/periscopiq-capacitor#readme",
+  "bugs": {
+    "url": "https://github.com/periscopiq/periscopiq-capacitor/issues"
+  }
+}
